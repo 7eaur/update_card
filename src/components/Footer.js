@@ -22,7 +22,7 @@ export const renderFooter = () => `
 
     <nav class="footer-links footer-services" aria-label="فئات الخدمات">
       <h2>خدماتنا</h2>
-      ${services.slice(0,6).map((service) => `<a href="/services/${service.slug}/">${service.title}</a>`).join('')}
+      ${services.map((service) => `<a href="/services/${service.slug}/">${service.title}</a>`).join('')}
     </nav>
 
     <section class="footer-brand" aria-labelledby="footer-brand-title">

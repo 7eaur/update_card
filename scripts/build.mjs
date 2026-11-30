@@ -198,7 +198,7 @@ for (const service of services) {
     title: seo.title,
     description: seo.description,
     pageType: 'CollectionPage',
-    lastModified: '2026-10-10',
+    lastModified: '2026-11-30',
     structuredData: [
       {
         '@type': 'Service',
@@ -240,6 +240,27 @@ const notFound = renderLayout({
   content: '<section class="page-hero section-shell"><div class="container page-hero__grid"><div><p class="eyebrow">404</p><h1>الصفحة غير موجودة</h1><p>قد يكون الرابط تغير أو لم يعد متاحًا.</p><a class="button button--primary" href="/">العودة للرئيسية</a></div></div></section>',
 });
 await writeFile(resolve(dist, '404.html'), notFound);
+
+// Fail the deployment if a sitemap URL is not linked from the static site or has conflicting index directives.
+const pagePaths = new Set(pages.map((page) => page.path));
+const pageLinks = new Map();
+for (const page of pages) {
+  const html = await readFile(resolve(dist, page.file), 'utf8');
+  const canonical = new URL(page.path, site.siteUrl).toString();
+  if (!html.includes(`<link rel="canonical" href="${canonical}">`) || !html.includes('<meta name="robots" content="index,follow,')) {
+    throw new Error(`Invalid index directives: ${page.path}`);
+  }
+  const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"\s]+)"/gi)].map((match) => new URL(match[1], canonical));
+  pageLinks.set(page.path, links.filter((url) => url.origin === new URL(site.siteUrl).origin && pagePaths.has(url.pathname)).map((url) => url.pathname));
+}
+const reached = new Set(['/']);
+const queue = ['/'];
+while (queue.length) {
+  for (const path of pageLinks.get(queue.shift()) ?? []) {
+    if (!reached.has(path)) { reached.add(path); queue.push(path); }
+  }
+}
+if (reached.size !== pages.length) throw new Error(`Unreachable sitemap URLs: ${[...pagePaths].filter((path) => !reached.has(path)).join(', ')}`);
 
 const sitemapEntries = pages
   .map((page) => [

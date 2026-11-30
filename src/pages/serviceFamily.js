@@ -8,15 +8,20 @@ import { getServiceCatalog } from '../data/serviceCatalog.js';
 import { getServiceInquiry } from '../data/serviceInquiries.js';
 
 const specialNotes = {
+  games: 'قبل طلب الشحن، حدد اسم اللعبة والمنصة والمنطقة ومعرّف اللاعب إذا كان مطلوبًا. راجع المعرّف والفئة قبل تأكيد الطلب حتى لا يُرسل الشحن إلى حساب غير مقصود.',
+  'social-entertainment': 'حدد التطبيق ونوع الخدمة والحساب أو المعرّف والمنطقة عند الحاجة، وتأكد من تفاصيل الطلب قبل التنفيذ. تختلف الخيارات باختلاف التطبيق والتوفر.',
   'gift-cards': 'منطقة البطاقة يجب أن تتوافق مع منطقة الحساب أو المتجر المستخدم. يتم تأكيد المنطقة والفئة قبل التنفيذ.',
   'subscriptions': 'طريقة التفعيل أو التجديد تختلف حسب المنصة والخطة المتاحة، لذلك يتم تأكيد الآلية قبل التنفيذ.',
   'software-licenses': 'يجب تحديد المنتج والإصدار والجهاز أو الحساب عند الحاجة، ويتم توضيح نوع التفعيل المتاح قبل التنفيذ.',
-  'digital-payments': 'خدمات الدفع والأصول الرقمية مرتبطة بالتوفر والمنصة والمنطقة. لا نعتمد صياغات مطلقة أو وعودًا غير مؤكدة.',
+  'digital-payments': 'حدد المنصة ونوع العملية والعملة أو المبلغ عند الاستفسار. تُراجع إمكانية تنفيذ الطلب والمنطقة والتفاصيل قبل الاتفاق.',
   'international-shopping': 'آلية الشراء والتوصيل تختلف حسب المتجر والدولة والمنتج، ويتم تأكيد التفاصيل عند مراجعة الرابط.',
   'custom-request': 'إرسال الطلب لا يعني ضمان توفره. يتم التحقق من إمكانية الخدمة والسعر قبل التنفيذ.',
 };
 
 export const renderServiceFamilyPage = (service) => {
+  const serviceIndex = services.findIndex((item) => item.slug === service.slug);
+  // Rotate the existing four links so every service receives contextual internal links.
+  const relatedServices = Array.from({ length: Math.min(4, services.length - 1) }, (_, index) => services[(serviceIndex + index + 1) % services.length]);
   const catalog = getServiceCatalog(service.slug);
   const hasRichCatalog = catalog.length > 0;
   const inquiry = getServiceInquiry(service.slug);
@@ -76,7 +81,7 @@ ${specialNotes[service.slug] ? `<section class="notice-section content-section">
 <section class="content-section">
   <div class="container content-panel content-grid">
     <div><p class="eyebrow">خدمات مرتبطة</p><h2>استكشف مجالات أخرى</h2></div>
-    <div class="related-links">${services.filter((item) => item.slug !== service.slug).slice(0, 4).map((item) => `<a href="/services/${item.slug}/">${item.title} ${icon('arrow')}</a>`).join('')}</div>
+    <div class="related-links">${relatedServices.map((item) => `<a href="/services/${item.slug}/">${item.title} ${icon('arrow')}</a>`).join('')}</div>
   </div>
 </section>
 
