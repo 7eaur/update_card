@@ -50,3 +50,5 @@
 - إصلاح عرض زر الحركة عند reduced-motion، منع الحركة خارج viewport أو الصفحة المخفية، التمييز بين السحب العمودي والأفقي، فصل المراقب القديم عند تبديل الاتجاه، إضافة عداد تجريبي فعلي 24 ساعة من بداية الجلسة مع إزالة السعر المخفض عند الانتهاء، lazy loading للبطاقات. لا خصم أو عملية مالية حقيقية.
 - نفذنا check-logic.mjs بمنطق JavaScript نفسه باستخدام DOM ومؤقتات وclipboard وIntersectionObserver محاكية (V8): 32/32 ناجحة. لا تعد هذه نتائج متصفح أو مراجعة بصرية. الاختبار قابل للتكرار: `node docs/storefront/concepts/check-logic.mjs`.
 - أضيف check-browser.py لتشغيل اختبار حقيقي بالمقاسات 320/360/390/430/768/1440، الثيم والنسخ والأصول والتخطيط، والانتقال التلقائي والإيقاف. أمر التشغيل: `python docs/storefront/concepts/check-browser.py --out /tmp/uc-qa`. لم ينفذ بنجاح في هذه البيئة: curl للنطاق فشل DNS، وFirecrawl interact ETIMEDOUT. لا ندّعي تحميل الصور أو نجاح المقاسات بعد التعديل أو اعتماد الاتجاه.
+
+- نشر إصلاحات S01.2 في مشروع المعاينة المستقل: deployment dpl_EcA7F2pnNUKU9MjGWZbefr3wkvGW، READY، الرابط https://update-card-storefront-preview.vercel.app/، 13 أصلًا. لا تحقق متصفح فعلي بعد النشر. حالة S01 مفتوحة.
