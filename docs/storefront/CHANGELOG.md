@@ -32,3 +32,7 @@
 ## 2026-12-11 — S01.2 صور وحركة الحملات
 - تعديل concepts.html: carousel ثلاثي بانتقال 6.5s، إيقاف/تشغيل، مؤشرات، swipe، توقف عند التركيز/hover وvisibility وreduced-motion. جلب 10 أصول أصلية من GitHub للمعاينة. لا تطبيق إنتاجي أو معاملات.
 - تحقق ساكن من وجود الكود ومسارات الأصول؛ لا ندّعي اختبار المتصفح قبل إجراء المعاينة. تحديث الوثائق الثلاثة؛ S01 IN_PROGRESS.
+
+## دليل نشر المعاينة S01.2
+- رابط مستقل: https://update-card-storefront-preview.vercel.app/ ؛ deployment dpl_Jor2qwLRNNPpXCb5DeqFUi3S9oJU، READY. Vercel صنّف أول نشر في المشروع المستقل update-card-storefront-preview على أنه production لهذا المشروع فقط؛ لا علاقة له بنشر الموقع الأصلي updatecard.net، ولا تغيير main أو نطاقه.
+- Firecrawl scrape للمعاينة (mobile, maxAge=0): HTTP 200، scrape ID 01a26251-2fe1-7025-9573-8439463d20a6؛ ظهر محتوى الاتجاه A ومرجع الشعار وصور المنتجات والحملات ومصدر carousel 6500ms. لا يثبت ذلك تحميل الصور بصريًا أو تشغيل المؤقت فعليًا. اختبار التبديل/الإيقاف والسحب وreduced-motion بعد التعديل ما زال مفتوحًا. لا شراء حقيقي.
