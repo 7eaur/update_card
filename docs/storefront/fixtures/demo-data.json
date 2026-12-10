@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "isDemo": true,
+  "disclaimer": "بيانات وهمية لأغراض المعاينة فقط؛ لا أسعار أو تقييمات أو دفع حقيقي.",
+  "baseCurrency": "YER",
+  "currencies": [
+    {
+      "code": "YER",
+      "minorDigits": 0
+    },
+    {
+      "code": "SAR",
+      "minorDigits": 2
+    },
+    {
+      "code": "USD",
+      "minorDigits": 2
+    }
+  ],
+  "categories": [
+    {
+      "id": "games",
+      "name": "شحن الألعاب"
+    },
+    {
+      "id": "gift",
+      "name": "البطاقات الرقمية"
+    },
+    {
+      "id": "social",
+      "name": "التطبيقات الاجتماعية"
+    },
+    {
+      "id": "subscriptions",
+      "name": "الاشتراكات"
+    },
+    {
+      "id": "software",
+      "name": "البرمجيات"
+    },
+    {
+      "id": "payments",
+      "name": "خدمات الدفع"
+    },
+    {
+      "id": "custom",
+      "name": "خدمة حسب الطلب"
+    }
+  ],
+  "products": [
+    {
+      "id": "pubg",
+      "categoryId": "games",
+      "name": "ببجي موبايل",
+      "nameEn": "PUBG Mobile",
+      "type": "topup",
+      "image": "src/assets/media/subservices/games/pubg-mobile.avif",
+      "region": null,
+      "inputFields": [
+        {
+          "key": "playerId",
+          "label": "معرف اللاعب",
+          "required": true
+        }
+      ],
+      "isFeatured": true,
+      "isNew": false,
+      "demoSales": 200,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "pubg-1",
+          "amount": 60,
+          "unit": "وحدة",
+          "price": 450,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "pubg-2",
+          "amount": 325,
+          "unit": "وحدة",
+          "price": 2200,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "pubg-3",
+          "amount": 660,
+          "unit": "وحدة",
+          "price": 4300,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "freefire",
+      "categoryId": "games",
+      "name": "فري فاير",
+      "nameEn": "Free Fire",
+      "type": "topup",
+      "image": "src/assets/media/subservices/games/free-fire.avif",
+      "region": null,
+      "inputFields": [
+        {
+          "key": "playerId",
+          "label": "معرف اللاعب",
+          "required": true
+        }
+      ],
+      "isFeatured": true,
+      "isNew": false,
+      "demoSales": 189,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "freefire-1",
+          "amount": 110,
+          "unit": "وحدة",
+          "price": 550,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "freefire-2",
+          "amount": 530,
+          "unit": "وحدة",
+          "price": 2300,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "freefire-3",
+          "amount": 1080,
+          "unit": "وحدة",
+          "price": 4400,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "jawaker",
+      "categoryId": "games",
+      "name": "جواكر",
+      "nameEn": "Jawaker",
+      "type": "topup",
+      "image": "src/assets/media/subservices/games/jawaker.avif",
+      "region": null,
+      "inputFields": [
+        {
+          "key": "playerId",
+          "label": "معرف اللاعب",
+          "required": true
+        }
+      ],
+      "isFeatured": true,
+      "isNew": false,
+      "demoSales": 178,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "jawaker-1",
+          "amount": 1000,
+          "unit": "وحدة",
+          "price": 600,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "jawaker-2",
+          "amount": 5000,
+          "unit": "وحدة",
+          "price": 2500,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "cod",
+      "categoryId": "games",
+      "name": "كول أوف ديوتي",
+      "nameEn": "Call of Duty",
+      "type": "topup",
+      "image": "src/assets/media/subservices/games/call-of-duty.avif",
+      "region": null,
+      "inputFields": [
+        {
+          "key": "playerId",
+          "label": "معرف اللاعب",
+          "required": true
+        }
+      ],
+      "isFeatured": true,
+      "isNew": false,
+      "demoSales": 167,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "cod-1",
+          "amount": 80,
+          "unit": "وحدة",
+          "price": 500,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "cod-2",
+          "amount": 420,
+          "unit": "وحدة",
+          "price": 2300,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "psn",
+      "categoryId": "gift",
+      "name": "بلايستيشن",
+      "nameEn": "PlayStation",
+      "type": "code",
+      "image": "src/assets/media/subservices/gift-cards/playstation.avif",
+      "region": "US",
+      "inputFields": [],
+      "isFeatured": true,
+      "isNew": false,
+      "demoSales": 156,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "psn-1",
+          "amount": 10,
+          "unit": "فئة",
+          "price": 6200,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "psn-2",
+          "amount": 25,
+          "unit": "فئة",
+          "price": 15000,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "itunes",
+      "categoryId": "gift",
+      "name": "آيتونز",
+      "nameEn": "Apple iTunes",
+      "type": "code",
+      "image": "src/assets/media/subservices/gift-cards/apple-itunes.avif",
+      "region": "US",
+      "inputFields": [],
+      "isFeatured": true,
+      "isNew": false,
+      "demoSales": 145,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "itunes-1",
+          "amount": 10,
+          "unit": "فئة",
+          "price": 6100,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "itunes-2",
+          "amount": 20,
+          "unit": "فئة",
+          "price": 12000,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "categoryId": "gift",
+      "name": "جوجل بلاي",
+      "nameEn": "Google Play",
+      "type": "code",
+      "image": "src/assets/media/subservices/gift-cards/google-play.avif",
+      "region": "US",
+      "inputFields": [],
+      "isFeatured": false,
+      "isNew": false,
+      "demoSales": 134,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "google-1",
+          "amount": 10,
+          "unit": "فئة",
+          "price": 6300,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "google-2",
+          "amount": 25,
+          "unit": "فئة",
+          "price": 15400,
+          "currency": "YER",
+          "stock": 0
+        }
+      ]
+    },
+    {
+      "id": "razer",
+      "categoryId": "gift",
+      "name": "ريزر جولد",
+      "nameEn": "Razer Gold",
+      "type": "code",
+      "image": "src/assets/media/subservices/gift-cards/razer-gold.avif",
+      "region": "US",
+      "inputFields": [],
+      "isFeatured": false,
+      "isNew": false,
+      "demoSales": 123,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "razer-1",
+          "amount": 5,
+          "unit": "فئة",
+          "price": 3100,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "razer-2",
+          "amount": 10,
+          "unit": "فئة",
+          "price": 6000,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "bigo",
+      "categoryId": "social",
+      "name": "بيقو لايف",
+      "nameEn": "Bigo Live",
+      "type": "topup",
+      "image": "src/assets/media/subservices/social-entertainment/bigo-live.avif",
+      "region": null,
+      "inputFields": [
+        {
+          "key": "playerId",
+          "label": "معرف اللاعب",
+          "required": true
+        }
+      ],
+      "isFeatured": false,
+      "isNew": true,
+      "demoSales": 112,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "bigo-1",
+          "amount": 100,
+          "unit": "وحدة",
+          "price": 1700,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "bigo-2",
+          "amount": 500,
+          "unit": "وحدة",
+          "price": 8100,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "shahid",
+      "categoryId": "subscriptions",
+      "name": "شاهد",
+      "nameEn": "Shahid",
+      "type": "subscription",
+      "image": "src/assets/media/subservices/subscriptions/shahid-vip.avif",
+      "region": null,
+      "inputFields": [],
+      "isFeatured": false,
+      "isNew": true,
+      "demoSales": 101,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "shahid-1",
+          "amount": 1,
+          "unit": "شهر",
+          "price": 3500,
+          "currency": "YER",
+          "stock": 99
+        },
+        {
+          "id": "shahid-2",
+          "amount": 3,
+          "unit": "شهر",
+          "price": 9000,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "categoryId": "software",
+      "name": "مايكروسوفت أوفيس",
+      "nameEn": "Microsoft Office",
+      "type": "code",
+      "image": "src/assets/media/subservices/software-licenses/microsoft-office.avif",
+      "region": "US",
+      "inputFields": [],
+      "isFeatured": false,
+      "isNew": true,
+      "demoSales": 90,
+      "demoRating": 4.7,
+      "packages": [
+        {
+          "id": "office-1",
+          "amount": 1,
+          "unit": "فئة",
+          "price": 12000,
+          "currency": "YER",
+          "stock": 99
+        }
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "id": "hero-1",
+      "type": "animated",
+      "title": "عروض الألعاب",
+      "cta": "تسوق الآن",
+      "route": "/categories/games"
+    },
+    {
+      "id": "hero-2",
+      "type": "animated",
+      "title": "بطاقات رقمية",
+      "cta": "استكشف البطاقات",
+      "route": "/categories/gift"
+    },
+    {
+      "id": "hero-3",
+      "type": "animated",
+      "title": "اشتراكاتك في مكان واحد",
+      "cta": "تصفح الاشتراكات",
+      "route": "/categories/subscriptions"
+    },
+    {
+      "id": "static-1",
+      "type": "static",
+      "title": "محفظتك الرقمية",
+      "cta": "عرض المحفظة",
+      "route": "/account/wallet"
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer-1",
+      "packageId": "pubg-2",
+      "percent": 10,
+      "startsOffsetSeconds": 0,
+      "endsOffsetSeconds": 86400
+    },
+    {
+      "id": "offer-2",
+      "packageId": "freefire-2",
+      "percent": 5,
+      "startsOffsetSeconds": 0,
+      "endsOffsetSeconds": 3600
+    },
+    {
+      "id": "offer-3",
+      "packageId": "itunes-1",
+      "percent": 8,
+      "startsOffsetSeconds": -7200,
+      "endsOffsetSeconds": -60
+    },
+    {
+      "id": "offer-4",
+      "packageId": "psn-1",
+      "percent": 5,
+      "startsOffsetSeconds": 3600,
+      "endsOffsetSeconds": 7200
+    }
+  ],
+  "coupons": [
+    {
+      "code": "DEMO10",
+      "kind": "percent",
+      "value": 10,
+      "minSubtotal": 2000,
+      "status": "active",
+      "stackable": false
+    },
+    {
+      "code": "DEMO500",
+      "kind": "fixedAmount",
+      "value": 500,
+      "minSubtotal": 5000,
+      "status": "active",
+      "stackable": false
+    },
+    {
+      "code": "EXPIRED",
+      "kind": "percent",
+      "value": 15,
+      "minSubtotal": 0,
+      "status": "expired",
+      "stackable": false
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "r1",
+      "name": "عميل تجريبي 1",
+      "rating": 5,
+      "text": "تجربة اختيار الباقة واضحة.",
+      "isDemo": true
+    },
+    {
+      "id": "r2",
+      "name": "عميل تجريبي 2",
+      "rating": 4,
+      "text": "سهولة الوصول إلى البطاقات.",
+      "isDemo": true
+    },
+    {
+      "id": "r3",
+      "name": "عميل تجريبي 3",
+      "rating": 5,
+      "text": "أعجبني ترتيب المحفظة.",
+      "isDemo": true
+    }
+  ],
+  "articles": [
+    {
+      "id": "a1",
+      "title": "كيف تجد معرف اللاعب؟",
+      "excerpt": "دليل تجريبي لاختيار المعرف الصحيح."
+    },
+    {
+      "id": "a2",
+      "title": "اختيار منطقة البطاقة الرقمية",
+      "excerpt": "تحقق من توافق منطقة حسابك."
+    },
+    {
+      "id": "a3",
+      "title": "الفرق بين الشحن المباشر والكود",
+      "excerpt": "تعرف على طريقة التسليم المناسبة."
+    }
+  ],
+  "paymentMethods": [
+    {
+      "id": "wallet",
+      "name": "محفظة تجريبية",
+      "mock": true
+    },
+    {
+      "id": "transfer",
+      "name": "تحويل محلي تجريبي",
+      "mock": true
+    },
+    {
+      "id": "card",
+      "name": "بطاقة دفع تجريبية",
+      "mock": true
+    }
+  ],
+  "customer": {
+    "id": "demo-customer",
+    "displayName": "عميل تجريبي",
+    "wallet": {
+      "balance": 25000,
+      "currency": "YER"
+    },
+    "favorites": [
+      "pubg",
+      "psn"
+    ],
+    "transactions": [
+      {
+        "id": "txn-1",
+        "kind": "deposit",
+        "amount": 30000,
+        "status": "success"
+      },
+      {
+        "id": "txn-2",
+        "kind": "purchase",
+        "amount": -5000,
+        "status": "success"
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "DEMO-001",
+      "status": "success",
+      "packageId": "pubg-1"
+    },
+    {
+      "id": "DEMO-002",
+      "status": "pending",
+      "packageId": "psn-1"
+    },
+    {
+      "id": "DEMO-003",
+      "status": "failed",
+      "packageId": "freefire-1"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "title": "عرض تجريبي جديد",
+      "read": false
+    },
+    {
+      "id": "n2",
+      "title": "تم استلام طلبك التجريبي",
+      "read": false
+    },
+    {
+      "id": "n3",
+      "title": "مرحبًا في النسخة التجريبية",
+      "read": true
+    }
+  ],
+  "cart": []
+}
