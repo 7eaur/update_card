@@ -1,0 +1,134 @@
+{
+  "kind": "mocked DOM and timers; not browser QA",
+  "baseline": "984d500e5b6ce16e94c2fd3088f068595d90aa9a",
+  "results": [
+    {
+      "name": "default D / 11 product cards",
+      "pass": true
+    },
+    {
+      "name": "D sections / expired coupon disabled",
+      "pass": true
+    },
+    {
+      "name": "timer initially 24h",
+      "pass": true
+    },
+    {
+      "name": "offscreen hero has no autoplay",
+      "pass": true
+    },
+    {
+      "name": "visible hero schedules 6500ms",
+      "pass": true
+    },
+    {
+      "name": "automatic next slide",
+      "pass": true
+    },
+    {
+      "name": "manual slide selection",
+      "pass": true
+    },
+    {
+      "name": "pause clears interval",
+      "pass": true
+    },
+    {
+      "name": "resume schedules interval",
+      "pass": true
+    },
+    {
+      "name": "keyboard focus pauses",
+      "pass": true
+    },
+    {
+      "name": "focusout resumes",
+      "pass": true
+    },
+    {
+      "name": "hover pauses",
+      "pass": true
+    },
+    {
+      "name": "hover exit resumes",
+      "pass": true
+    },
+    {
+      "name": "vertical gesture does not change slide",
+      "pass": true
+    },
+    {
+      "name": "horizontal gesture advances and wraps",
+      "pass": true
+    },
+    {
+      "name": "hidden tab pauses",
+      "pass": true
+    },
+    {
+      "name": "reduced motion disables auto and control",
+      "pass": true
+    },
+    {
+      "name": "reduced motion allows manual slide",
+      "pass": true
+    },
+    {
+      "name": "motion preference change resumes",
+      "pass": true
+    },
+    {
+      "name": "dark mode",
+      "pass": true
+    },
+    {
+      "name": "light mode",
+      "pass": true
+    },
+    {
+      "name": "switch a",
+      "pass": true
+    },
+    {
+      "name": "switch b",
+      "pass": true
+    },
+    {
+      "name": "switch c",
+      "pass": true
+    },
+    {
+      "name": "switch d",
+      "pass": true
+    },
+    {
+      "name": "old observer disconnected",
+      "pass": true
+    },
+    {
+      "name": "copy valid coupon",
+      "pass": true
+    },
+    {
+      "name": "expired coupon ignored",
+      "pass": true
+    },
+    {
+      "name": "clipboard fallback shows code",
+      "pass": true
+    },
+    {
+      "name": "countdown changes",
+      "pass": true
+    },
+    {
+      "name": "expiry clears discount",
+      "pass": true
+    },
+    {
+      "name": "countdown clamps at zero",
+      "pass": true
+    }
+  ]
+}
