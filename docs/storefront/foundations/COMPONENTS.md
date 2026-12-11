@@ -1,0 +1,38 @@
+# S02 — عقود المكونات (مسودة تصميم وليست تطبيقًا)
+أساس D وفق القرار الهندسي. ملف tokens.json هو مرشح النظام، لا يُستبدل به CSS المعاينة حتى اختبار النماذج. كل مكون: RTL/LTR، فاتح/داكن، focus مرئي، لمس 44px، نص طويل، reduced-motion، وحالات loading/error/empty/disabled عندما تنطبق. البيانات mock؛ لا صور منافسين أو دفع أو حسابات حقيقية.
+| المكون | الهاتف → الويب | الحالات والتفاعل ومعيار القبول |
+|---|---|---|
+| Header/Search | هيدر مختصر وبحث مستقل → صف أفقي | بحث عربي/إنجليزي، clear، loading/no results، لوحة مفاتيح، عداد سلة، لا روابط ميتة |
+| MobileBottomNav | 5 أزرار ثابتة safe-area → تنقل ويب غير مزدوج | current/disabled، لا حجب آخر محتوى، العودة تحفظ الموضع |
+| SideDrawer | overlay جانبي → لوحة مناسبة | focus trap/ESC/outside، scroll lock واستعادة التركيز |
+| NotificationBadge/Panel | badge + sheet → panel | unread/read/empty/error، تعليم كمقروء وعدّاد متسق |
+| CurrencySelector | sheet قصير → menu | عملة متاحة/غير متاحة، عرض السعر بلا تحويل مزعوم |
+| ThemeToggle | زر واضح → نفسه | فاتح/داكن/نظام، حفظ الاختيار، لا وميض |
+| HeroCarousel | صورة ونص متوازنان → عرض واسع | 6500ms، سحب/نقاط/إيقاف، offscreen وreduced-motion، CTA حقيقي لاحقًا |
+| StaticBanner | كتلة قصيرة → صف | رابط واضح وalt، fallback عند خطأ الصورة |
+| CategoryTile | 3–4 أعمدة → 8 | اسم طويل، selected/focus، أيقونة أصلية، انتقال لقسم |
+| GameCard | عمودان → 4 | صورة، اسم، نوع، سعر بدء، مفضلة، توفر، تحميل/خطأ |
+| GiftCard | rail محدود → شبكة/rail | منطقة ونوع وقيمة، unavailable، إظهار جزء التالي |
+| PackageCard | grid مرن → قائمة/شبكة | اختيار واحد، سعر، مخزون، لا اختيار غير متاح |
+| ProductCard | بطاقة عامة → شبكة | نوع الخدمة والمنطقة والسعر، unavailable/loading/empty |
+| CouponCard | بطاقة قصيرة → شبكة | valid/expired/minimum/not applicable، نسخ وتأكيد وفشل clipboard |
+| CountdownOffer | سعر وعداد compact → صف | انتهاء الخصم، الوقت الموحد، لا إعلان كل ثانية لقارئ الشاشة |
+| PriceDisplay | رقم tabular وعملة → نفسه | سعر أصلي وحالي، خصم فعلي، لا كسر بين الرقم والعملة |
+| TestimonialCard | rail قصير → 3 أعمدة | نموذج تجريبي معلّم، rating accessible، نص طويل |
+| ArticleCard | عمودان → 3 | عنوان/ملخص/صورة مرخصة أو fallback، رابط المقال |
+| SectionHeader | عنوان + عرض الكل → نفسه | لا عرض الكل إن لا نتائج إضافية، تفاعل حقيقي |
+| Tabs/Chips | التفاف أو rail مقصود → صف | active/focus/disabled، keyboard، aria-selected |
+| Filters/BottomSheet | sheet قابل للتمرير → sidebar | تطبيق/إعادة ضبط، no results، حفظ الاختيار وإدارة التركيز |
+| CartItem | صف مرن → صف مع ملخص جانبي | تعديل/حذف/كمية/نفاد، احتساب موحد، لا دفع |
+| CheckoutSummary | sticky محدود → aside | تحقق المبالغ والكوبون/رسوم واضحة، loading/error، منع تكرار |
+| WalletCard | رصيد واضح + عمليات → بطاقة واسعة | demo، insufficient/empty/error، لا سالب ولا معلومات حساسة |
+| TransactionRow | صف مختصر → جدول | تاريخ/نوع/مبلغ/حالة، RTL/LTR وأرقام tabular |
+| OrderStatus | timeline → timeline | pending/success/failure، نص وأيقونة لا لون وحده |
+| PaymentMethodTile | radio cards → شبكة | selected/unavailable، لا بطاقة أو بيانات دفع حقيقية |
+| FormFields | حقول stacked → شبكة عند الملاءمة | label/help/error/disabled/required، لا placeholder بديل label |
+| Modal/Dialog | sheet أو modal قصير → dialog | ESC/خارج/إغلاق، focus trap، scroll lock، استعادة focus |
+| Toast | فوق safe-area → طرف الصفحة | role status، نجاح/خطأ، إغلاق، لا حجب CTA |
+| Empty/Error/Skeleton/Offline | مساحة محسوبة → نفسها | retry/clear/empty action، skeleton بلا CLS، reduced-motion |
+| Footer | مجموعات قابلة للطي → أعمدة | روابط صحيحة وسياسات، نص طويل، لا إخفاء الوصول |
+## مراحل S02
+1. Tokens وتحقق تباين آلي: منجز كمسودة أولى. 2. نموذج معزول لمكونات أساسية وحالاتها. 3. بقية المكونات حسب العقود. 4. مراجعة 390/1440 و320، RTL/LTR، الثيمين، keyboard وأدلة. لا DONE حتى هذه البوابة. لا إعادة ملفات design-system القديمة التي استرجعت.

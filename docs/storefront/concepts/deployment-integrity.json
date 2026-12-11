@@ -1,8 +1,8 @@
 {
-  "deployment": "dpl_DNQu568DwwGLbNWQ3bvVgEWFeZSz",
-  "sourceCommit": "9ec3af18aebe2406f9dfdbd9ff08392fe387b11d",
+  "deployment": "dpl_7Tc5DkSimhqjc9qTDL7Rsokm4kux",
+  "sourceCommit": "1a1b2a5e8707d228ca96494cf4fc17653b70c2a6",
   "alias": "https://update-card-storefront-preview.vercel.app/",
-  "algorithm": "13 original asset SHA-1 values previously computed from Git bytes and re-matched to deployment UIDs; modified HTML byte length from GitHub base64, same UID in QA and preview deployments",
+  "algorithm": "13 original asset SHA-1 UIDs re-matched; HTML UID from Vercel upload, byte length from GitHub base64",
   "count": 14,
   "matched": 14,
   "files": [
@@ -16,9 +16,9 @@
     },
     {
       "path": "docs/storefront/concepts/concepts.html",
-      "bytes": 27789,
-      "sha1": "119fed7c827104b96aeac189dd5727760c9554b0",
-      "vercelUid": "119fed7c827104b96aeac189dd5727760c9554b0",
+      "bytes": 28195,
+      "sha1": "9fe79ef6bf41f13b88883e86b1c20c62fdb77b66",
+      "vercelUid": "9fe79ef6bf41f13b88883e86b1c20c62fdb77b66",
       "match": true,
       "gitVerified": false
     },
@@ -119,5 +119,5 @@
       "gitVerified": true
     }
   ],
-  "previousDeployment": "dpl_EcA7F2pnNUKU9MjGWZbefr3wkvGW"
+  "previousDeployment": "dpl_DNQu568DwwGLbNWQ3bvVgEWFeZSz"
 }

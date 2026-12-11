@@ -25,3 +25,5 @@
 
 ## دراسة S00.2
 [سجل المقارنة والأدلة](research/competitors.md): الالتقاط والمحتوى منجزان جزئيًا؛ الفحص البصري المباشر والسلة غير مكتملين. راجع RESUME قبل الانتقال إلى S01.
+
+- [أساس نظام التصميم S02](foundations/COMPONENTS.md)، [قرار D](foundations/DECISION.md)، [tokens](foundations/tokens.json).

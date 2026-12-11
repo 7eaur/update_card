@@ -22,3 +22,6 @@ Header/Search، MobileBottomNav، SideDrawer، NotificationBadge/Panel، Currenc
 
 ## التميز لا التقليد
 [ORIGINALITY.md](ORIGINALITY.md) هو مرجع التوجه الإبداعي؛ استلهم مبادئ UX من مصادر متنوعة لا تخطيط متجر بعينه. صمم لغة بطاقات وبنرات وتنقل خاصة بالعلامة، وقارن النماذج وفق أهداف التميز واختبارات الهاتف لا وفق مدى تطابقها مع المنافسين.
+
+## أساس S02
+[قرار الاتجاه D](foundations/DECISION.md) · [عقود المكونات](foundations/COMPONENTS.md) · [tokens المرشحة](foundations/tokens.json). قيم أولية قابلة للمراجعة لا نظام نهائي. لا تنفيذ كامل قبل قبول المكونات.
