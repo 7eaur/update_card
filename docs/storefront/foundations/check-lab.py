@@ -21,6 +21,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHand
                 row={"width":w,"pass":False}
                 try:
                     assert page.goto(origin+"/docs/storefront/foundations/lab.html").ok
+                    page.wait_for_selector("#discover-lab[data-ready=true]")
                     page.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
                     for theme in ("light","dark"):
                         if theme=="dark":page.locator("#theme").click()
@@ -32,8 +33,8 @@ with ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHand
                             if direction=="ltr":page.locator("#dir").click()
                     page.locator("#demo-form button").click();assert page.locator("#player-error").is_visible()
                     page.locator("#player").fill("12345678");page.locator("#demo-form button").click();assert not page.locator("#player-error").is_visible()
-                    page.locator("#open").click();assert page.locator("dialog").is_visible()
-                    page.keyboard.press("Escape");assert not page.locator("dialog").is_visible()
+                    page.locator("#open").click();assert page.locator("#details").is_visible()
+                    page.keyboard.press("Escape");assert not page.locator("#details").is_visible()
                     assert page.locator("#open").evaluate("e=>e===document.activeElement")
                     page.locator("#tab-available").focus();page.keyboard.press("End");assert page.locator("#tab-error").get_attribute("aria-selected")=="true"
                     page.locator("#retry").click();assert page.locator("#tab-available").get_attribute("aria-selected")=="true"
@@ -54,6 +55,27 @@ with ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHand
                     page.locator("#show-skeleton").click();assert page.locator("#feedback-box").get_attribute("aria-busy")=="true"
                     page.locator("#show-offline").click();assert "لا يوجد اتصال" in page.locator("#feedback-box").inner_text()
                     page.locator("#show-ready").click();assert page.locator("#feedback-box").get_attribute("aria-busy")=="false"
+                    page.locator("#catalog-search").fill("PUBG");assert page.locator(".catalog-card").count()==1
+                    page.locator("[data-favorite=pubg]").click();assert page.locator("[data-favorite=pubg]").get_attribute("aria-pressed")=="true"
+                    page.locator("#search-clear").click();page.locator("#catalog-search").fill("not-found-demo");assert "لا توجد نتائج" in page.locator("#catalog-status").inner_text()
+                    page.locator("#search-clear").click();page.locator("#filter-open").click();page.locator("#filter-type").select_option("code");page.locator("#filter-apply").click();assert all("كود رقمي" in x for x in page.locator(".catalog-card").all_inner_texts())
+                    page.locator("#filter-open").click();page.locator("#filter-reset").click();page.locator("#filter-apply").click()
+                    page.locator("#drawer-open").click();assert page.locator("#drawer-lab").is_visible();page.keyboard.press("Escape");assert not page.locator("#drawer-lab").is_visible()
+                    page.locator("#drawer-open").click();page.locator("#currency-open").click();assert page.locator("input[name=currency][value=USD]").is_disabled();page.keyboard.press("Escape")
+                    page.locator("#notify-open").click();assert page.locator("#notice-count").inner_text()=="2"
+                    page.locator("#notice-read").click();assert page.locator("#notice-count").inner_text()=="0";page.locator("#notice-clear").click();assert "لا إشعارات" in page.locator("#notice-list").inner_text();page.keyboard.press("Escape")
+                    page.locator("#cart-add").click();assert page.locator("#cart-subtotal").inner_text()=="450"
+                    page.locator("[data-plus]").click();assert page.locator("#cart-total").inner_text()=="900"
+                    for _ in range(3):page.locator("[data-plus]").click()
+                    assert page.locator("[data-plus]").is_disabled();page.locator("#cart-coupon").click();assert page.locator("#cart-discount").inner_text()=="225" and page.locator("#cart-total").inner_text()=="2,025"
+                    page.locator("#cart-review").click();assert page.locator("#content-lab").is_visible();page.keyboard.press("Escape")
+                    page.locator("[data-remove]").click();assert page.locator("#cart-review").is_disabled()
+                    if page.locator("#expire-offer").is_enabled():page.locator("#expire-offer").click()
+                    assert page.locator("#offer-timer").inner_text()=="00:00" and "2,200" in page.locator("#offer-price").inner_text()
+                    page.locator("#article-all").click();assert page.locator("[data-article]").count()==3
+                    page.locator("[data-article]").first.click();assert page.locator("#content-lab").is_visible();page.keyboard.press("Escape")
+                    assert page.locator("#review-list .content-card").count()==3
+                    page.locator(".nav-demo [data-target=wallet]").click();assert page.locator(".nav-demo [data-target=wallet]").get_attribute("aria-current")=="page"
                     assert not errors,errors
                     row["pass"]=True
                 except Exception as e:row["error"]=str(e)[:900]

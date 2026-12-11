@@ -37,3 +37,5 @@ jobs:
           retention-days: 7
 
 # Recheck Arabic hero measure and original logo contrast in the restored concept.
+
+# S02.3 discovery, navigation, cart, and content components.
