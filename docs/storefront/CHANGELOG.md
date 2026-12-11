@@ -74,3 +74,7 @@
 ## 2026-12-11 UTC — بحث اتجاه تجربة المتجر
 - baseline `afb96d0`. راجعنا Codashop وBaymard وW3C APG وRadix وReact Aria بـFirecrawl. تعذر الوصول إلى Mobbin لأن موصل الحساب يتطلب خطة مدفوعة. [مراجعة المصادر والاتجاه](research/design-direction.md).
 - حددنا اختبارات التميّز للاكتشاف بالأسماء البديلة وتوافق المنطقة وتمييز بطاقات الأكواد عن باقات الشحن واحتساب التوفير. تحققنا من سلوك البحث والتسعير في مصدر النموذج وراجعنا روابط القرار. دفعة بحث وتوثيق فقط.
+
+## 2026-12-11 UTC — تحديث رابط المعاينة على Vercel
+- نشرنا الحزمة المعزولة لنموذج S02 من `feature/storefront-v1` عند `2fa34a9` على مشروع `update-card-storefront-preview`. النشر `dpl_5vTURXzabRfsm5AsfDa6cChBYhgG` بحالة READY، والرابط الثابت https://update-card-storefront-preview.vercel.app/ يفتح نموذج S02. تعيين production في Vercel يخص مشروع المعاينة المستقل.
+- تحقق Chromium على عرض 390px من المسار والصورة واللوحة والكوبونات، وتحقق `curl | cmp` من تطابق JavaScript. النشر يدوي من حزمة العرض، لا تعتمد المعاينة على بيئة العمل. المرحلة التالية مسجلة في RESUME.
