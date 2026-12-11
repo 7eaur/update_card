@@ -1,5 +1,6 @@
-import { currency, discountedPrice, escape, evaluateCoupon, loadDemo, offerState } from "./demo.js";
+import { currency as formatCurrency, discountedPrice, escape, evaluateCoupon, loadDemo, offerState } from "./demo.js";
 import { icon } from "./icons.js";
+import { closeOverlay, openOverlay } from "./overlay.js";
 
 const root = document.documentElement;
 const main = document.querySelector("main");
@@ -17,7 +18,7 @@ const offerLabels = { active: "عرض نشط", upcoming: "قريبًا", expired
 let data;
 let slide = 0;
 let notificationTimer;
-let state = { theme: "light", start: Date.now(), cart: [], favorites: [], read: [] };
+let state = { theme: "light", direction: "rtl", currency: "YER", start: Date.now(), cart: [], favorites: [], read: [] };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved) state = { ...state, ...saved };
@@ -26,6 +27,7 @@ const save = () => {
   try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
 };
 
+const currency = (amount) => formatCurrency(amount, state.currency);
 const href = (route = "") => `#/${route}`;
 const asset = (path) => `../../../${path}`;
 const link = (route, label, style = "text-link") => `<a class="${style}" href="${href(route)}">${label}</a>`;
@@ -63,6 +65,7 @@ function renderShell(active) {
     <a class="logo" href="${href()}" aria-label="Update Card، الرئيسية"><img src="${asset("brand/web/logo-horizontal-320.webp")}" alt="Update Card"></a>
     <nav class="desktop-nav" aria-label="التنقل الرئيسي">${links}</nav>
     <div class="header-tools">
+      <button class="icon-button" type="button" data-open-menu aria-label="القائمة" aria-haspopup="dialog">${icon("menu")}</button>
       <button class="icon-button" type="button" data-theme-toggle aria-label="المظهر الداكن" aria-pressed="${state.theme === "dark"}">${icon("theme")}</button>
       <a class="icon-button" href="${href("notifications")}" aria-label="الإشعارات (${unread})">${icon("bell")}${unread ? `<span class="count" aria-hidden="true">${unread}</span>` : ""}</a>
       <a class="icon-button" href="${href("cart")}" aria-label="السلة (${state.cart.length})">${icon("bag")}${state.cart.length ? `<span class="count" aria-hidden="true">${state.cart.length}</span>` : ""}</a>
@@ -150,7 +153,7 @@ function productDetail(product, selected) {
         <span class="row"><strong>${pkg.amount} ${pkg.unit}</strong><span class="price">${pkg.stock ? currency(itemPrice(pkg)) : "نفدت الباقة"} ${offer ? `<del class="muted">${currency(pkg.price)}</del>` : ""}</span></span></label>`;
       }).join("")}</div>
       ${product.inputFields?.map((field) => `<p class="panel muted">في رحلة الشحن سيُطلب ${field.label}. استخدم بيانات وهمية فقط.</p>`).join("") ?? ""}
-      <button class="button primary" type="submit" ${available ? "" : "disabled"}>أضف إلى السلة التجريبية</button>
+      <button class="button primary" type="submit" aria-haspopup="dialog" ${available ? "" : "disabled"}>راجع الباقة</button>
     </form></div>`;
 }
 
@@ -212,7 +215,7 @@ function cart() {
   });
   const subtotal = entries.reduce((sum, { pkg }) => sum + itemPrice(pkg), 0);
   const applied = state.coupon && evaluateCoupon(data.coupons.find((item) => item.code === state.coupon), subtotal,
-    entries.some(({ pkg }) => activeOffer(pkg.id)));
+    entries.some(({ pkg }) => activeOffer(pkg.id)), currency);
   return heading("السلة", "مراجعة تجريبية للأسعار والكوبونات.") + `<div class="two-grid">
     <div class="stack">${entries.map(({ product, pkg }) => `<article class="panel row">
       <div><h3>${product.name}</h3><p class="muted">${pkg.amount} ${pkg.unit} · ${currency(itemPrice(pkg))}</p></div>
@@ -331,13 +334,78 @@ document.querySelector(".skip").addEventListener("click", (event) => {
   event.preventDefault();
   main.focus();
 });
-window.addEventListener("hashchange", () => render({ focus: true }));
+window.addEventListener("hashchange", () => {
+  closeOverlay({ restoreFocus: false });
+  render({ focus: true });
+});
+
+function openMenu(trigger) {
+  const destinations = [["offers", "العروض والكوبونات"], ["favorites", "المفضلة"],
+    ["guides", "أدلة الاستخدام"], ["help", "المساعدة"]];
+  openOverlay({ variant: "drawer", trigger, title: "القائمة والإعدادات", content: `
+    <nav class="stack" aria-label="روابط إضافية">${destinations.map(([route, label]) => link(route, label, "button")).join("")}</nav>
+    <form class="stack" data-preferences>
+      <label class="field">اتجاه العرض
+        <select name="direction"><option value="rtl" ${state.direction === "rtl" ? "selected" : ""}>من اليمين إلى اليسار</option>
+        <option value="ltr" ${state.direction === "ltr" ? "selected" : ""}>من اليسار إلى اليمين</option></select>
+      </label>
+      <label class="field">عملة العرض
+        <select name="currency">${data.currencies.map(({ code }) => `<option value="${code}" ${code === state.currency ? "selected" : ""}>${code}</option>`).join("")}</select>
+      </label>
+      <p class="muted">اللغة العربية في النموذج الحالي. أسعار التحويل تجريبية.</p>
+      <button class="button primary" type="submit">حفظ العرض</button>
+    </form>` });
+}
+
+const overlay = document.querySelector("#overlay");
+overlay.addEventListener("click", (event) => {
+  const anchor = event.target.closest("a");
+  if (anchor?.hash === location.hash) closeOverlay();
+});
+overlay.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const fields = new FormData(form);
+  if ("preferences" in form.dataset) {
+    state.direction = fields.get("direction");
+    state.currency = fields.get("currency");
+    root.dir = state.direction;
+    save();
+    closeOverlay({ restoreFocus: false });
+    render();
+    document.querySelector("[data-open-menu]").focus();
+  } else if ("confirmPackage" in form.dataset) {
+    const id = form.dataset.confirmPackage;
+    const pkg = productFor(id)?.packages.find((entry) => entry.id === id);
+    if (!pkg || !pkg.stock) return;
+    // The price can change while the review is open if a timed offer ends.
+    const latestPrice = itemPrice(pkg);
+    if (latestPrice !== Number(form.dataset.reviewedPrice)) {
+      form.dataset.reviewedPrice = latestPrice;
+      form.querySelector(".price").textContent = currency(latestPrice);
+      form.querySelector("[role=status]").textContent = "تغيّر سعر الباقة. راجع الإجمالي قبل التأكيد.";
+      return;
+    }
+    if (!state.cart.includes(id)) state.cart.push(id);
+    save();
+    closeOverlay({ restoreFocus: false });
+    location.hash = href("cart");
+  }
+});
 
 document.addEventListener("click", async (event) => {
   const button = event.target.closest("button");
-  if (!button || !data) return;
+  if (!button) return;
+  if ("retryLoad" in button.dataset) {
+    await initialize({ focus: true });
+    return;
+  }
+  if (!data) return;
   const { slide: slideIndex, favorite, remove, copy, read } = button.dataset;
-  if ("themeToggle" in button.dataset) {
+  if ("openMenu" in button.dataset) {
+    openMenu(button);
+    return;
+  } else if ("themeToggle" in button.dataset) {
     state.theme = state.theme === "dark" ? "light" : "dark";
     root.dataset.theme = state.theme;
     button.setAttribute("aria-pressed", state.theme === "dark");
@@ -381,16 +449,23 @@ main.addEventListener("submit", (event) => {
     location.hash = href(query ? `catalog?q=${encodeURIComponent(query)}` : "catalog");
   } else if ("package" in form.dataset) {
     const id = fields.get("package");
-    if (!productForId(form.dataset.package)?.packages.some((pkg) => pkg.id === id && pkg.stock > 0)) return;
-    if (!state.cart.includes(id)) state.cart.push(id);
-    save();
-    location.hash = href("cart");
+    const product = productForId(form.dataset.package);
+    const pkg = product?.packages.find((entry) => entry.id === id && entry.stock > 0);
+    if (!pkg) return;
+    const price = itemPrice(pkg);
+    openOverlay({ variant: "sheet", trigger: event.submitter, title: "راجع الباقة", content: `
+      <form class="stack" data-confirm-package="${id}" data-reviewed-price="${price}">
+        <div class="panel stack"><h3>${product.name}</h3><p>${pkg.amount} ${pkg.unit}</p>
+        <p class="row"><span>السعر التجريبي</span><strong class="price">${currency(price)}</strong></p></div>
+        <p role="status" class="warning"></p>
+        <button class="button primary" type="submit">أضف إلى السلة التجريبية</button>
+      </form>` });
   } else if ("coupon" in form.dataset) {
     const code = fields.get("code").trim().toUpperCase();
     const coupon = data.coupons.find((item) => item.code === code);
     const packages = data.products.flatMap((product) => product.packages).filter((pkg) => state.cart.includes(pkg.id));
     const subtotal = packages.reduce((sum, pkg) => sum + itemPrice(pkg), 0);
-    const result = evaluateCoupon(coupon, subtotal, packages.some((pkg) => activeOffer(pkg.id)));
+    const result = evaluateCoupon(coupon, subtotal, packages.some((pkg) => activeOffer(pkg.id)), currency);
     if (!result.error) {
       state.coupon = coupon.code;
       save();
@@ -404,13 +479,23 @@ main.addEventListener("submit", (event) => {
 });
 
 root.dataset.theme = state.theme;
-try {
-  data = await loadDemo();
-  save();
-  render();
-  setInterval(updateCountdowns, 1000);
-} catch (error) {
-  main.removeAttribute("aria-busy");
-  main.innerHTML = heading("تعذّر تحميل المتجر") + '<p class="panel">أعد تحميل الصفحة للمحاولة مرة أخرى.</p>';
-  console.error(error);
+root.dir = state.direction;
+const loading = main.innerHTML;
+
+async function initialize({ focus = false } = {}) {
+  main.setAttribute("aria-busy", "true");
+  main.innerHTML = loading;
+  try {
+    data = await loadDemo();
+    save();
+    render({ focus });
+  } catch {
+    main.removeAttribute("aria-busy");
+    const message = navigator.onLine ? "تعذّر تحميل المتجر التجريبي." : "الإنترنت غير متاح الآن.";
+    main.innerHTML = heading(message) + '<div class="panel stack"><p>تحقق من الاتصال، ثم أعد المحاولة.</p><button class="button" data-retry-load>إعادة المحاولة</button></div>';
+    if (focus) main.querySelector("[data-retry-load]").focus();
+  }
 }
+
+await initialize();
+setInterval(updateCountdowns, 1000);

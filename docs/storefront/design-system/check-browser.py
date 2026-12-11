@@ -85,6 +85,7 @@ def verify_flows(browser, url, out):
     page.get_by_role("button", name="حفظ في المفضلة").click()
     expect(page.get_by_role("button", name="إزالة من المفضلة")).to_have_attribute("aria-pressed", "true")
     page.locator('input[value="pubg-2"]').check()
+    page.get_by_role("button", name="راجع الباقة").click()
     page.get_by_role("button", name="أضف إلى السلة التجريبية").click()
     expect(page.locator("main h1")).to_have_text("السلة")
     find_link(page, "offers/coupons").click()
@@ -104,6 +105,7 @@ def verify_flows(browser, url, out):
     expect(page.get_by_role("heading", name="سلتك فارغة")).to_be_visible()
     page.goto(url + "#/product/psn")
     page.locator('input[name="package"]:enabled').first.check()
+    page.get_by_role("button", name="راجع الباقة").click()
     page.get_by_role("button", name="أضف إلى السلة التجريبية").click()
     code.fill("DEMO10")
     apply.click()
@@ -126,6 +128,118 @@ def verify_flows(browser, url, out):
     return "search/product/favorite/cart/coupon/clipboard/orders/wallet/notifications"
 
 
+def verify_contrast(page):
+    pairs = [(fg, bg, 4.5) for fg in ("text", "muted", "primary", "accent")
+             for bg in ("page", "surface", "soft")]
+    pairs += [(fg, "surface", 4.5) for fg in ("warning", "good")]
+    pairs += [("focus", bg, 3) for bg in ("surface", "page", "soft")]
+    tokens = page.evaluate("""names => Object.fromEntries(names.map(name => [
+        name, getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim()
+    ]))""", sorted({name for fg, bg, _ in pairs for name in (fg, bg)}))
+
+    def luminance(value):
+        value = value.lstrip("#")
+        if len(value) == 3:
+            value = "".join(c * 2 for c in value)
+        rgb = [int(value[i:i + 2], 16) / 255 for i in range(0, 6, 2)]
+        linear = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in rgb]
+        return sum(c * weight for c, weight in zip(linear, (.2126, .7152, .0722)))
+
+    ratios = []
+    for fg, bg, minimum in pairs:
+        dark, light = sorted([luminance(tokens[fg]), luminance(tokens[bg])])
+        ratio = (light + .05) / (dark + .05)
+        assert ratio >= minimum, (fg, bg, ratio)
+        ratios.append({"foreground": fg, "background": bg, "ratio": round(ratio, 2)})
+    return ratios
+
+
+def verify_overlays(browser, url, out):
+    results = []
+    contrast = {}
+    for width, height in [(320, 780), (390, 844), (430, 932), (1440, 900)]:
+        ctx = browser.new_context(viewport={"width": width, "height": height})
+        page = ctx.new_page()
+        page.goto(url + "#/product/pubg")
+        theme = page.get_by_role("button", name="المظهر الداكن")
+        menu = page.get_by_role("button", name="القائمة", exact=True)
+        dialog = page.get_by_role("dialog")
+        close = dialog.get_by_role("button", name="إغلاق")
+        for dark in (False, True):
+            if dark:
+                theme.click()
+            if width == 390:
+                contrast["dark" if dark else "light"] = verify_contrast(page)
+            menu.click()
+            expect(dialog).to_be_visible()
+            expect(close).to_be_focused()
+            assert page.evaluate("getComputedStyle(document.documentElement).overflow === 'hidden'")
+            page.keyboard.press("Shift+Tab")
+            expect(dialog.get_by_role("button", name="حفظ العرض")).to_be_focused()
+            page.keyboard.press("Tab")
+            expect(close).to_be_focused()
+            if width in (390, 1440):
+                page.screenshot(path=out / f"{width}-drawer-{'dark' if dark else 'light'}.png")
+            page.keyboard.press("Escape")
+            expect(dialog).not_to_be_visible()
+            expect(menu).to_be_focused()
+            assert page.evaluate("getComputedStyle(document.documentElement).overflow !== 'hidden'")
+        menu.click()
+        dialog.get_by_label("اتجاه العرض").select_option("ltr")
+        dialog.get_by_label("عملة العرض").select_option("USD")
+        dialog.get_by_role("button", name="حفظ العرض").click()
+        expect(page.locator("html")).to_have_attribute("dir", "ltr")
+        expect(menu).to_be_focused()
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+        assert "USD" in page.locator(".packages .price").first.inner_text()
+        page.reload()
+        expect(page.locator("html")).to_have_attribute("dir", "ltr")
+        assert "USD" in page.locator(".packages .price").first.inner_text()
+        page.locator('input[value="pubg-1"]').check()
+        review = page.get_by_role("button", name="راجع الباقة")
+        review.click()
+        expect(dialog.get_by_text("السعر التجريبي")).to_be_visible()
+        bounds = dialog.bounding_box()
+        if width < 650:
+            assert abs(bounds["y"] + bounds["height"] - height) <= 1
+        else:
+            assert abs(bounds["y"] + bounds["height"] / 2 - height / 2) <= 1
+        if width in (390, 1440):
+            page.screenshot(path=out / f"{width}-review.png")
+        # A longer Arabic name must wrap inside the dialog at narrow widths.
+        dialog.locator("h3").evaluate("(el) => el.textContent = 'باقة شحن الألعاب والاشتراكات الرقمية للاستخدام التجريبي داخل المتجر '.repeat(5)")
+        assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth")
+        page.mouse.click(width - 2, 2)
+        expect(dialog).not_to_be_visible()
+        expect(review).to_be_focused()
+        results.append({"width": width, "themes": 2, "rtlAndLtr": True, "focusAndDismiss": True, "longArabic": True})
+        ctx.close()
+    return {"screens": results, "contrast": contrast}
+
+
+def verify_loading_and_retry(browser, url):
+    ctx = browser.new_context()
+    page = ctx.new_page()
+    fixture = "**/fixtures/demo-data.json"
+    def fail_first(route):
+        expect(page.get_by_text("جارٍ تحميل المتجر التجريبي…")).to_be_visible()
+        route.abort()
+    page.route(fixture, fail_first, times=1)
+    page.goto(url)
+    expect(page.get_by_role("heading", name="تعذّر تحميل المتجر التجريبي.")).to_be_visible()
+    page.get_by_role("button", name="إعادة المحاولة").click()
+    expect(page.locator(".hero")).to_be_visible()
+    expect(page.locator("main")).to_be_focused()
+    # Keep the document and modules available while the fixture simulates an offline load.
+    page.route(fixture, lambda route: (
+        page.evaluate("Object.defineProperty(navigator, 'onLine', {value: false})"), route.abort()
+    ), times=1)
+    page.reload()
+    expect(page.get_by_role("heading", name="الإنترنت غير متاح الآن.")).to_be_visible()
+    ctx.close()
+    return "loading/fetch error/retry/offline message"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8765/docs/storefront/design-system/")
@@ -135,7 +249,9 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path="/usr/bin/chromium")
         report = {"layout": verify_layout(browser, args.url, args.out),
-                  "flow": verify_flows(browser, args.url, args.out)}
+                  "flow": verify_flows(browser, args.url, args.out),
+                  "overlays": verify_overlays(browser, args.url, args.out),
+                  "loading": verify_loading_and_retry(browser, args.url)}
         browser.close()
     (args.out / "report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
