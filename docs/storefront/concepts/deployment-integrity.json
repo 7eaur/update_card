@@ -1,0 +1,122 @@
+{
+  "deployment": "dpl_EcA7F2pnNUKU9MjGWZbefr3wkvGW",
+  "sourceCommit": "e1c11c1bc142e45b4000efe4b863f1cf2ea8cd53",
+  "alias": "https://update-card-storefront-preview.vercel.app/",
+  "algorithm": "SHA-1 raw file bytes, verified Git blob SHA-1 against GitHub for each file",
+  "count": 14,
+  "matched": 14,
+  "files": [
+    {
+      "path": "brand/web/logo-horizontal-320.webp",
+      "bytes": 12942,
+      "sha1": "b97401cdb3f1cc7b6c1ab5f1f5efd606517be833",
+      "vercelUid": "b97401cdb3f1cc7b6c1ab5f1f5efd606517be833",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "docs/storefront/concepts/concepts.html",
+      "bytes": 27479,
+      "sha1": "95ae220507f588381b575f383646c201102c90e8",
+      "vercelUid": "95ae220507f588381b575f383646c201102c90e8",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/fonts/cairo-v31-arabic.woff2",
+      "bytes": 30712,
+      "sha1": "4233697bf49967647d6532972f30576a7c921de5",
+      "vercelUid": "4233697bf49967647d6532972f30576a7c921de5",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/games/call-of-duty.avif",
+      "bytes": 27333,
+      "sha1": "123b61ae69752f21753ae0600579a31e7c26ca11",
+      "vercelUid": "123b61ae69752f21753ae0600579a31e7c26ca11",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/games/free-fire.avif",
+      "bytes": 29708,
+      "sha1": "7368965c3cb183f46bfc06e8bedbe6b69f5bc7ef",
+      "vercelUid": "7368965c3cb183f46bfc06e8bedbe6b69f5bc7ef",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/games/jawaker.avif",
+      "bytes": 12819,
+      "sha1": "a6e9384108ec06979c8e9a0c5b57af302f7e22f5",
+      "vercelUid": "a6e9384108ec06979c8e9a0c5b57af302f7e22f5",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/games/pubg-mobile.avif",
+      "bytes": 22615,
+      "sha1": "69d676faf9e76e934b02b67016a67f1323fcd1c1",
+      "vercelUid": "69d676faf9e76e934b02b67016a67f1323fcd1c1",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/gift-cards/apple-itunes.avif",
+      "bytes": 7100,
+      "sha1": "38068316ffa07f2e01ebf2c034ae947905de03f2",
+      "vercelUid": "38068316ffa07f2e01ebf2c034ae947905de03f2",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/gift-cards/google-play.avif",
+      "bytes": 8242,
+      "sha1": "3c292cd46ceca15576d530efe7c725845d545f1f",
+      "vercelUid": "3c292cd46ceca15576d530efe7c725845d545f1f",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/gift-cards/playstation.avif",
+      "bytes": 6170,
+      "sha1": "d6123d1f2eea818af3383adf2e76a6a5177d86d9",
+      "vercelUid": "d6123d1f2eea818af3383adf2e76a6a5177d86d9",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/gift-cards/razer-gold.avif",
+      "bytes": 6862,
+      "sha1": "7ec2cd63ee114749764bc23adcaffea1e65697f4",
+      "vercelUid": "7ec2cd63ee114749764bc23adcaffea1e65697f4",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/social-entertainment/bigo-live.avif",
+      "bytes": 7246,
+      "sha1": "80e56fb929d216695bba83697efaeb777d100cbe",
+      "vercelUid": "80e56fb929d216695bba83697efaeb777d100cbe",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/software-licenses/microsoft-office.avif",
+      "bytes": 5979,
+      "sha1": "5c57fd02e6c9904774b6e41fee09f7c64ba1598a",
+      "vercelUid": "5c57fd02e6c9904774b6e41fee09f7c64ba1598a",
+      "match": true,
+      "gitVerified": true
+    },
+    {
+      "path": "src/assets/media/subservices/subscriptions/shahid-vip.avif",
+      "bytes": 4743,
+      "sha1": "6da36c6ad3d2ca204af9d45e51a3d2b994914d35",
+      "vercelUid": "6da36c6ad3d2ca204af9d45e51a3d2b994914d35",
+      "match": true,
+      "gitVerified": true
+    }
+  ]
+}
