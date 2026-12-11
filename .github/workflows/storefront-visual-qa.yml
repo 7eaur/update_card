@@ -19,12 +19,18 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Run local-only visual QA
         run: python docs/storefront/concepts/check-ci.py
+      - name: Validate S02 token contrast
+        run: node docs/storefront/foundations/check-tokens.mjs
+      - name: Test S02 isolated component lab
+        run: python docs/storefront/foundations/check-lab.py
       - name: Save evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: storefront-visual-qa
-          path: storefront-qa-output/
+          path: |
+            storefront-qa-output/
+            storefront-lab-output/
           if-no-files-found: warn
           retention-days: 7
 
