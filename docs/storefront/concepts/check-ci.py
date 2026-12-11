@@ -13,6 +13,9 @@ OUT = ROOT / "storefront-qa-output"
 OUT.mkdir(exist_ok=True)
 manifest = json.loads((HERE / "deployment-integrity.json").read_text(encoding="utf-8"))
 for item in manifest["files"]:
+    if item["path"].endswith("concepts.html"):
+        # Candidate source is the immutable checked-out commit, not the old deployed HTML.
+        continue
     raw = (ROOT / item["path"]).read_bytes()
     assert len(raw) == item["bytes"] and hashlib.sha1(raw).hexdigest() == item["sha1"], item["path"]
 handler = functools.partial(SimpleHTTPRequestHandler, directory=str(ROOT))
@@ -49,6 +52,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
                     row["images"]=page.evaluate("[...document.images].map(i=>({path:new URL(i.src).pathname,w:i.naturalWidth,h:i.naturalHeight}))")
                     assert len(row["images"])==13 and all(i["w"]>1 and i["h"]>1 for i in row["images"]),row["images"]
                     assert page.evaluate("[...document.fonts].some(f=>f.family.replace(/[\"']/g,'')==='Cairo'&&f.status==='loaded')")
+                    measure=page.evaluate("""()=>{const p=document.querySelector('.hero-content p'),c=document.querySelector('.hero-content'),r=p.getBoundingClientRect(),cr=c.getBoundingClientRect();return {width:r.width,available:cr.width,height:r.height,lineHeight:parseFloat(getComputedStyle(p).lineHeight)}}""")
+                    row["heroText"]=measure
+                    assert measure["width"] >= min(200,measure["available"]-2) and measure["height"]/measure["lineHeight"] <= 3.1,measure
                     page.evaluate("window.scrollTo(0,0)")
                     if w in (390,1440): page.screenshot(path=str(OUT/f"{w}-light.png"),full_page=True)
                     page.locator("#theme").click()

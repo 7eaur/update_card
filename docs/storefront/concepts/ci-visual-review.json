@@ -1,0 +1,57 @@
+{
+  "run": 48686853392,
+  "job": 149651765192,
+  "artifact": 16474247190,
+  "sourceCommit": "ce71f18edca04e93d6dc2668499129ea14899ac1",
+  "result": "success",
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1440
+  ],
+  "layoutModeCases": 24,
+  "layoutModeCasesPassed": 24,
+  "decodedImageElements": 78,
+  "uniqueSources": 12,
+  "pageErrors": 0,
+  "screenshots": [
+    {
+      "name": "390-light.png",
+      "dimensions": [
+        390,
+        3748
+      ]
+    },
+    {
+      "name": "390-dark.png",
+      "dimensions": [
+        390,
+        3748
+      ]
+    },
+    {
+      "name": "1440-light.png",
+      "dimensions": [
+        1440,
+        2860
+      ]
+    },
+    {
+      "name": "1440-dark.png",
+      "dimensions": [
+        1440,
+        2860
+      ]
+    }
+  ],
+  "observed": {
+    "heroDescription": "Too narrow, wraps into five lines even at 1440 px",
+    "darkLogo": "Low contrast on dark background",
+    "cards": "Actual product art visible, horizontal card rails show intentional next-card preview",
+    "footer": "Expandable groups visible; static prototype controls remain nonfunctional where documented"
+  },
+  "scope": "D screenshots only; local loopback Chromium, not live host. This verifies local asset decode and functional assertions; not full accessibility or all routes."
+}

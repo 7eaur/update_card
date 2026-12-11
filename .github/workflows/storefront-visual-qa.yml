@@ -27,3 +27,5 @@ jobs:
           path: storefront-qa-output/
           if-no-files-found: warn
           retention-days: 7
+
+# Recheck Arabic hero measure and original logo contrast in the restored concept.
