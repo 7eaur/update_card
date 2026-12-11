@@ -15,12 +15,12 @@ async function layout(w,h){
  const el=await frame(w,h),d=el.contentDocument,v=el.contentWindow;const qs=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
  const pass=(name,ok,detail)=>({name,pass:Boolean(ok),detail});const tests=[];
  const mode=m=>qs('[data-mode="'+m+'"]').click();
- const width=()=>({viewport:v.innerWidth,scroll:d.documentElement.scrollWidth});
+ const width=()=>({viewport:v.innerWidth,client:d.documentElement.clientWidth,scroll:d.documentElement.scrollWidth});
  mode('d');await sleep(50);
  tests.push(pass('D product count',all('.product').length===11,all('.product').length));
  for(const m of 'abcd'){
   mode(m);await sleep(30);const x=width();
-  tests.push(pass('mode '+m+' no page overflow',x.scroll<=x.viewport+1&&all('[data-mode][aria-pressed=true]').length===1,x));
+  tests.push(pass('mode '+m+' no page overflow',x.scroll<=x.client+1&&all('[data-mode][aria-pressed=true]').length===1,x));
  }
  mode('d');await sleep(50);
  qs('#theme').click();tests.push(pass('dark theme',d.body.classList.contains('dark')));
@@ -30,9 +30,10 @@ async function layout(w,h){
  const imgs=all('img');imgs.forEach(i=>i.loading='eager');
  await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),sleep(5000)]);
  const loaded=imgs.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight}));
- tests.push(pass('all images decoded',loaded.length===13&&loaded.every(i=>i.width>0&&i.height>0),loaded));
+ tests.push(pass('all images decoded',loaded.length===13&&loaded.every(i=>i.width>1&&i.height>1),loaded));
  await Promise.race([d.fonts.ready,sleep(3000)]);const cairo=[...d.fonts].filter(x=>x.family.replace(/["']/g,'')==='Cairo');
  tests.push(pass('Cairo font loaded',cairo.some(x=>x.status==='loaded'),cairo.map(x=>x.status)));
+ if(w===390){const sources=[...new Set(imgs.map(i=>i.src))];const decoded=await Promise.all(sources.map(async src=>{try{const res=await v.fetch(src,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const blob=await res.blob(),bitmap=await v.createImageBitmap(blob);const info={path:new URL(src).pathname,bytes:blob.size,width:bitmap.width,height:bitmap.height};bitmap.close();return info}catch(e){return {path:new URL(src).pathname,error:String(e)}}}));tests.push(pass('actual fetched image bytes decode',decoded.length===12&&decoded.every(x=>x.width>1&&x.height>1&&x.bytes>100),decoded));}
  const controls=all('.hero-controls button').map(x=>{const r=x.getBoundingClientRect();return [r.width,r.height]});
  tests.push(pass('carousel controls 44px',controls.length===4&&controls.every(x=>x[0]>=43.5&&x[1]>=43.5),controls));
  const geometry=width();tests.push(pass('requested width',geometry.viewport===w,geometry));
