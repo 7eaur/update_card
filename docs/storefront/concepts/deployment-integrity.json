@@ -1,8 +1,8 @@
 {
-  "deployment": "dpl_EcA7F2pnNUKU9MjGWZbefr3wkvGW",
-  "sourceCommit": "e1c11c1bc142e45b4000efe4b863f1cf2ea8cd53",
+  "deployment": "dpl_DNQu568DwwGLbNWQ3bvVgEWFeZSz",
+  "sourceCommit": "9ec3af18aebe2406f9dfdbd9ff08392fe387b11d",
   "alias": "https://update-card-storefront-preview.vercel.app/",
-  "algorithm": "SHA-1 raw file bytes, verified Git blob SHA-1 against GitHub for each file",
+  "algorithm": "13 original asset SHA-1 values previously computed from Git bytes and re-matched to deployment UIDs; modified HTML byte length from GitHub base64, same UID in QA and preview deployments",
   "count": 14,
   "matched": 14,
   "files": [
@@ -16,11 +16,11 @@
     },
     {
       "path": "docs/storefront/concepts/concepts.html",
-      "bytes": 27479,
-      "sha1": "95ae220507f588381b575f383646c201102c90e8",
-      "vercelUid": "95ae220507f588381b575f383646c201102c90e8",
+      "bytes": 27789,
+      "sha1": "119fed7c827104b96aeac189dd5727760c9554b0",
+      "vercelUid": "119fed7c827104b96aeac189dd5727760c9554b0",
       "match": true,
-      "gitVerified": true
+      "gitVerified": false
     },
     {
       "path": "src/assets/fonts/cairo-v31-arabic.woff2",
@@ -118,5 +118,6 @@
       "match": true,
       "gitVerified": true
     }
-  ]
+  ],
+  "previousDeployment": "dpl_EcA7F2pnNUKU9MjGWZbefr3wkvGW"
 }

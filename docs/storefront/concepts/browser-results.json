@@ -1,0 +1,293 @@
+{
+  "sourceCommit": "9ec3af18aebe2406f9dfdbd9ff08392fe387b11d",
+  "qaDeployment": "dpl_5edXLFk1jnigvF91edW7MZH7C5qe",
+  "scrapeId": "01a2629b-2452-7509-9e94-55a3cbce4081",
+  "httpStatus": 200,
+  "status": "QA_COMPLETE",
+  "layoutCases": 79,
+  "passed": 72,
+  "failed": 7,
+  "rows": [
+    {
+      "width": 320,
+      "clientWidth": 305,
+      "scrollWidthByMode": {
+        "A": 305,
+        "B": 305,
+        "C": 305,
+        "D": 305
+      },
+      "noOverflowAllModes": true,
+      "controls": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ],
+      "productCount": 11,
+      "themeSwitch": true,
+      "manualCarousel": true,
+      "expiredCouponDisabled": true,
+      "fontStatus": "loaded",
+      "imageElements": 13,
+      "imageDimensions": [
+        1,
+        1
+      ],
+      "imageDecodePass": false,
+      "actualFetchDecode": null
+    },
+    {
+      "width": 360,
+      "clientWidth": 345,
+      "scrollWidthByMode": {
+        "A": 345,
+        "B": 345,
+        "C": 345,
+        "D": 345
+      },
+      "noOverflowAllModes": true,
+      "controls": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ],
+      "productCount": 11,
+      "themeSwitch": true,
+      "manualCarousel": true,
+      "expiredCouponDisabled": true,
+      "fontStatus": "loaded",
+      "imageElements": 13,
+      "imageDimensions": [
+        1,
+        1
+      ],
+      "imageDecodePass": false,
+      "actualFetchDecode": null
+    },
+    {
+      "width": 390,
+      "clientWidth": 375,
+      "scrollWidthByMode": {
+        "A": 375,
+        "B": 375,
+        "C": 375,
+        "D": 375
+      },
+      "noOverflowAllModes": true,
+      "controls": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ],
+      "productCount": 11,
+      "themeSwitch": true,
+      "manualCarousel": true,
+      "expiredCouponDisabled": true,
+      "fontStatus": "loaded",
+      "imageElements": 13,
+      "imageDimensions": [
+        1,
+        1
+      ],
+      "imageDecodePass": false,
+      "actualFetchDecode": {
+        "attempted": 12,
+        "failed": 12,
+        "error": "InvalidStateError: The source image could not be decoded."
+      }
+    },
+    {
+      "width": 430,
+      "clientWidth": 415,
+      "scrollWidthByMode": {
+        "A": 415,
+        "B": 415,
+        "C": 415,
+        "D": 415
+      },
+      "noOverflowAllModes": true,
+      "controls": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ],
+      "productCount": 11,
+      "themeSwitch": true,
+      "manualCarousel": true,
+      "expiredCouponDisabled": true,
+      "fontStatus": "loaded",
+      "imageElements": 13,
+      "imageDimensions": [
+        1,
+        1
+      ],
+      "imageDecodePass": false,
+      "actualFetchDecode": null
+    },
+    {
+      "width": 768,
+      "clientWidth": 753,
+      "scrollWidthByMode": {
+        "A": 753,
+        "B": 753,
+        "C": 753,
+        "D": 753
+      },
+      "noOverflowAllModes": true,
+      "controls": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ],
+      "productCount": 11,
+      "themeSwitch": true,
+      "manualCarousel": true,
+      "expiredCouponDisabled": true,
+      "fontStatus": "loaded",
+      "imageElements": 13,
+      "imageDimensions": [
+        1,
+        1
+      ],
+      "imageDecodePass": false,
+      "actualFetchDecode": null
+    },
+    {
+      "width": 1440,
+      "clientWidth": 1425,
+      "scrollWidthByMode": {
+        "A": 1425,
+        "B": 1425,
+        "C": 1425,
+        "D": 1425
+      },
+      "noOverflowAllModes": true,
+      "controls": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ],
+      "productCount": 11,
+      "themeSwitch": true,
+      "manualCarousel": true,
+      "expiredCouponDisabled": true,
+      "fontStatus": "loaded",
+      "imageElements": 13,
+      "imageDimensions": [
+        1,
+        1
+      ],
+      "imageDecodePass": false,
+      "actualFetchDecode": null
+    }
+  ],
+  "previousMotion": {
+    "scrapeId": "01a2628e-ce47-71ba-8570-8c72f44bf455",
+    "passed": 4,
+    "total": 4,
+    "baseline": "pre-CSS-fix QA deployment dpl_93D6tkc3aePf4LVDDszjEpVru3QQ"
+  },
+  "assetSource": {
+    "verifiedHeaderCount": 12,
+    "assetUIDMatches": 13,
+    "logo": [
+      320,
+      76
+    ],
+    "games": [
+      512,
+      512
+    ],
+    "otherProductDimensions": [
+      [
+        640,
+        480
+      ],
+      [
+        480,
+        360
+      ]
+    ],
+    "note": "header dimensions, not full decode; browser failure root cause not established"
+  },
+  "previewDeployment": "dpl_DNQu568DwwGLbNWQ3bvVgEWFeZSz",
+  "previewState": "READY"
+}
