@@ -20,7 +20,9 @@ jobs:
       - name: Run local-only visual QA
         run: python docs/storefront/concepts/check-ci.py
       - name: Validate S02 token contrast
-        run: node docs/storefront/foundations/check-tokens.mjs
+        run: |
+          node docs/storefront/foundations/check-tokens.mjs
+          node docs/storefront/foundations/generate-tokens.mjs --check
       - name: Test S02 isolated component lab
         run: python docs/storefront/foundations/check-lab.py
       - name: Save evidence

@@ -1,0 +1,4 @@
+/* Generated from tokens.json; do not edit manually. */
+body{--page:#F5F6FA;--surface:#FFFFFF;--raised:#EDF0FC;--text:#17213A;--muted:#606B80;--primary:#031877;--on-primary:#FFFFFF;--border:#E1E6F0;--control-border:#77839A;--focus:#236BA9;--success:#14683F;--error:#950331;--warning:#7B4E08}
+body[data-theme=dark]{--page:#14182A;--surface:#20263C;--raised:#303A62;--text:#F4F6FC;--muted:#C0C9DF;--primary:#E4D9FF;--on-primary:#14182A;--border:#3A435B;--control-border:#8593B1;--focus:#B6CCFF;--success:#8AE2B2;--error:#FFC0D2;--warning:#FFE1A0}
+:root{--touch-min:44px;--max-width:1180px;--grid-gap:10px;--control-radius:10px;--card-radius:15px;--hero-radius:19px;--motion-fast:150ms}

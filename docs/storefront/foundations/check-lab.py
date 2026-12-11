@@ -41,6 +41,19 @@ with ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHand
                     page.wait_for_function("!document.querySelector('#loading').disabled")
                     assert page.locator("[data-select=pubg]").is_enabled()
                     assert page.locator(".product button:disabled").count()==1
+                    assert page.locator("input[name=pack][value='4400']").is_disabled()
+                    page.locator("#coupon-input").fill("DEMO10");page.locator("#coupon-form button").click();assert "الحد الأدنى" in page.locator("#coupon-result").inner_text()
+                    page.locator("input[name=pack][value='2200']").check();assert page.locator("#pack-total").inner_text()=="2,200"
+                    page.locator("#coupon-form button").click();assert "220" in page.locator("#coupon-result").inner_text()
+                    page.locator("#coupon-input").fill("EXPIRED");page.locator("#coupon-form button").click();assert "منتهي" in page.locator("#coupon-result").inner_text()
+                    page.locator("#coupon-input").fill("BAD");page.locator("#coupon-form button").click();assert "غير صالح" in page.locator("#coupon-result").inner_text()
+                    page.locator("#copy-code").click();assert page.locator("#toast").is_visible()
+                    page.locator("#wallet-info").click();assert page.locator("#wallet-message").is_visible()
+                    assert page.locator("input[name=payment][value=card]").is_disabled()
+                    page.locator("input[name=payment][value=manual]").check();assert "التحويل" in page.locator("#payment-result").inner_text()
+                    page.locator("#show-skeleton").click();assert page.locator("#feedback-box").get_attribute("aria-busy")=="true"
+                    page.locator("#show-offline").click();assert "لا يوجد اتصال" in page.locator("#feedback-box").inner_text()
+                    page.locator("#show-ready").click();assert page.locator("#feedback-box").get_attribute("aria-busy")=="false"
                     assert not errors,errors
                     row["pass"]=True
                 except Exception as e:row["error"]=str(e)[:900]
