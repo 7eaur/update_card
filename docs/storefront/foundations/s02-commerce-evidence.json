@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "2d16e50bf4d398c278bddbe7828409e050bc64bd",
+  "run": 48707827326,
+  "job": 149723348092,
+  "artifact": 16485010186,
+  "result": "success",
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "themeDirectionLayoutCombinations": 16,
+  "pageErrors": 0,
+  "screenshotsReviewed": 8,
+  "screenshotDimensions": [
+    [
+      390,
+      3253
+    ],
+    [
+      1440,
+      2103
+    ]
+  ],
+  "observations": [
+    "price row readable in both directions",
+    "radio indicators visually large; maintain 44px target when refining"
+  ],
+  "scope": "isolated lab, not store routes"
+}
