@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Update Card QA — read-only demo</title>
+<style>body{font:14px system-ui;margin:12px;color:#17213a}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f2f6;padding:12px}iframe{display:block;border:1px solid #ccc;max-width:none}</style>
+<h1>Update Card isolated browser QA</h1><p>Tests the restored prototype. No real accounts, orders or payments.</p><pre id="result">QA_PENDING</pre><div id="frame"></div>
+<script>
+const results=[], target='/docs/storefront/concepts/concepts.html', sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const q=new URLSearchParams(location.search);
+const suite=q.get('suite')||'layout';
+function report(){document.getElementById('result').textContent=JSON.stringify({suite,status:'QA_COMPLETE',results},null,2)}
+async function frame(w,h){
+ const box=document.getElementById('frame'), el=document.createElement('iframe');el.width=w;el.height=h;el.title='Prototype test '+w;
+ const loaded=new Promise((resolve,reject)=>{const t=setTimeout(()=>reject(Error('iframe load timeout')),8000);el.onload=()=>{clearTimeout(t);resolve()};el.onerror=()=>{clearTimeout(t);reject(Error('iframe load failed'))}});
+ el.src=target;box.replaceChildren(el);await loaded;return el;
+}
+async function layout(w,h){
+ const el=await frame(w,h),d=el.contentDocument,v=el.contentWindow;const qs=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)];
+ const pass=(name,ok,detail)=>({name,pass:Boolean(ok),detail});const tests=[];
+ const mode=m=>qs('[data-mode="'+m+'"]').click();
+ const width=()=>({viewport:v.innerWidth,scroll:d.documentElement.scrollWidth});
+ mode('d');await sleep(50);
+ tests.push(pass('D product count',all('.product').length===11,all('.product').length));
+ for(const m of 'abcd'){
+  mode(m);await sleep(30);const x=width();
+  tests.push(pass('mode '+m+' no page overflow',x.scroll<=x.viewport+1&&all('[data-mode][aria-pressed=true]').length===1,x));
+ }
+ mode('d');await sleep(50);
+ qs('#theme').click();tests.push(pass('dark theme',d.body.classList.contains('dark')));
+ qs('#theme').click();tests.push(pass('light theme',!d.body.classList.contains('dark')));
+ qs('[data-slide="1"]').click();tests.push(pass('manual carousel',qs('[data-slide="1"]').getAttribute('aria-pressed')==='true'));
+ tests.push(pass('expired coupon disabled',qs('[data-copy=EXPIRED]').disabled));
+ const imgs=all('img');imgs.forEach(i=>i.loading='eager');
+ await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),sleep(5000)]);
+ const loaded=imgs.map(i=>({src:i.getAttribute('src'),width:i.naturalWidth,height:i.naturalHeight}));
+ tests.push(pass('all images decoded',loaded.length===13&&loaded.every(i=>i.width>0&&i.height>0),loaded));
+ await Promise.race([d.fonts.ready,sleep(3000)]);const cairo=[...d.fonts].filter(x=>x.family.replace(/["']/g,'')==='Cairo');
+ tests.push(pass('Cairo font loaded',cairo.some(x=>x.status==='loaded'),cairo.map(x=>x.status)));
+ const controls=all('.hero-controls button').map(x=>{const r=x.getBoundingClientRect();return [r.width,r.height]});
+ tests.push(pass('carousel controls 44px',controls.length===4&&controls.every(x=>x[0]>=43.5&&x[1]>=43.5),controls));
+ const geometry=width();tests.push(pass('requested width',geometry.viewport===w,geometry));
+ return {width:w,height:h,tests,pass:tests.every(x=>x.pass)};
+}
+async function motion(){
+ const el=await frame(390,844),d=el.contentDocument,v=el.contentWindow;const qs=s=>d.querySelector(s),selected=()=>qs('[data-slide][aria-pressed=true]').dataset.slide;
+ const tests=[],add=(name,ok,detail)=>tests.push({name,pass:Boolean(ok),detail});
+ qs('[data-mode=d]').click();const reduced=v.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const initial=selected();await sleep(7200);const after=selected();
+ if(reduced){add('reduced motion keeps slide',initial===after&&qs('[data-pause]').disabled,{initial,after});}
+ else{add('automatic slide advances',after!==initial,{initial,after});qs('[data-pause]').click();const paused=selected();await sleep(7200);add('pause keeps slide',selected()===paused,{paused,after: selected()});}
+ qs('[data-slide="2"]').click();add('manual slide still works',selected()==='2');
+ const timer=qs('.timer').textContent;await sleep(1200);add('countdown changes',qs('.timer').textContent!==timer,{before:timer,after:qs('.timer').textContent});
+ return {motion:true,reduced,tests,pass:tests.every(x=>x.pass)};
+}
+(async()=>{try{if(suite==='motion')results.push(await motion());else{const dims=[[320,780],[360,800],[390,844],[430,932],[768,1024],[1440,900]];for(const [w,h] of dims){try{results.push(await layout(w,h))}catch(e){results.push({width:w,pass:false,error:String(e)})}}}}catch(e){results.push({pass:false,error:String(e)})}finally{report()}})();
+</script></html>
